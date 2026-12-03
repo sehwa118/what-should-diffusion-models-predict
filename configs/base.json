@@ -1,0 +1,59 @@
+{
+  "dimension": 2,
+  "width": 256,
+  "target": "x",
+  "seed": 0,
+  "depth": 5,
+  "time_dim": 32,
+  "time_max_period": 10000,
+  "initialization": "torch.nn.Linear default kaiming_uniform and uniform bias",
+  "activation": "ReLU",
+  "precision": "float32",
+  "spiral": {
+    "theta_min": 0.0,
+    "theta_max": 12.566370614359172,
+    "a": 0.2,
+    "b": 0.15,
+    "sigma_data": 0.02
+  },
+  "projection_seed": 7000,
+  "time": {
+    "mu": -0.8,
+    "sigma": 0.8,
+    "delta": 0.001
+  },
+  "optimizer": {
+    "lr": 0.0005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "batch_size": 1024,
+  "steps": 50000,
+  "checkpoint_every": 5000,
+  "validation_every": 1000,
+  "validation_samples": 1024,
+  "validation_bins": 10,
+  "sampling": {
+    "steps": 50,
+    "method": "heun",
+    "samples": 10000,
+    "chunk_size": 500,
+    "web_samples": 1000
+  },
+  "loss_reduction": "mean over batch and coordinates",
+  "phase": "main",
+  "logging": {
+    "progress": true,
+    "every": 10,
+    "wandb": {
+      "mode": "online",
+      "entity": "rnsrns118-seoul-national-university",
+      "project": "diffusion-prediction-spiral",
+      "base_url": "https://api.forge.coreweave.com"
+    }
+  }
+}

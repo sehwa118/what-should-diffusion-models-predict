@@ -1,0 +1,12 @@
+{
+  "source": "reports/uniform-seed-results.csv",
+  "source_sha256": "00a7bb646ff53b02bb4781eea42a2b6c103773875055a95705410fd962179cff",
+  "script_sha256": "888ee31a271908e678a0cafda5af046d218bbf246d8ccd56c8081b28b1959d45",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "models": 45,
+  "scale": "nonnegative symlog; linear threshold .001"
+}

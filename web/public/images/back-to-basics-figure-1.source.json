@@ -1,0 +1,26 @@
+{
+  "asset": "back-to-basics-figure-1.png",
+  "title": "Figure 1, Back to Basics: Let Denoising Generative Models Denoise",
+  "authors": [
+    "Tianhong Li",
+    "Kaiming He"
+  ],
+  "paper": "https://arxiv.org/abs/2511.13720v2",
+  "figure": "https://arxiv.org/html/2511.13720v2#S1.F1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_pdf": "Back to Basics_ Let Denoising Generative Models Denoise.pdf",
+  "source_pdf_sha256": "2c05613a1e067f962368704a3a4196271c18e8a0c1bf0102788cddd4dfd13284",
+  "rendering": "Figure region only; original labels and photographs retained. Caption replaced with a linked attribution and explanation in HTML.",
+  "page": 1,
+  "crop_points": [
+    339,
+    213,
+    528,
+    352
+  ],
+  "render_scale": 6,
+  "width": 1134,
+  "height": 834,
+  "sha256": "8a96e2826c53f6a8980ded138ab8eaf9d1dd1477689f9605fa1123e7c5a1b12c"
+}
