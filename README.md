@@ -7,6 +7,38 @@ An interactive study of clean-data (`x`), noise (`epsilon`), and velocity (`v`) 
 Sehwa Lim · Department of Electrical and Computer Engineering · Seoul National University  
 Course project for Mathematical Principles of Diffusion Models.
 
+## Why does the prediction target matter?
+
+**Motivation.** [*Back to Basics: Let Denoising Generative Models Denoise*](https://arxiv.org/abs/2511.13720) revisits what a diffusion network should directly predict. Under the manifold assumption, clean data have low-dimensional structure, while noise and noise-containing velocity occupy the full observation space. These targets can therefore place different demands on a network with limited capacity.
+
+**How the targets are related.** For our convention,
+
+$$
+z_t=tx+(1-t)\epsilon,\qquad \epsilon\sim\mathcal N(0,I_D),\qquad v=x-\epsilon,
+$$
+
+noise is at time 0 and data is at time 1. The three representations are algebraically connected:
+
+$$
+x=z_t+(1-t)v,\qquad \epsilon=z_t-tv.
+$$
+
+Each direct prediction can be converted into a velocity field and trained using the same velocity loss, with the corresponding time-dependent weighting of target errors. However, these identities do not make the learning problems identical for a finite network.
+
+**Why x-prediction may help.** Predicting clean data lets the network focus on low-dimensional signal structure. Direct noise or velocity prediction also requires retaining noise information across the observation space, which can be difficult through a narrow bottleneck. With x-prediction, the known input term in the velocity conversion carries those components outside the network. This motivates a potential advantage for x-prediction when observation dimension is high relative to network capacity; it does not guarantee superiority in every setting.
+
+**What our toy experiment shows.** We embed the same thin spiral in progressively larger observation spaces and compare all three targets under a common velocity loss across three seeds.
+
+- At low observation dimensions, v-prediction achieves better average projected distribution scores than x-prediction.
+- At high dimension, x-prediction keeps generated samples much closer to the data subspace. A 2D projection can hide the substantial off-subspace error of v-prediction.
+- Widening the network substantially reduces v-prediction's off-subspace error, while epsilon-prediction still diverges at both tested widths at D = 512. These endpoints remain finite, and every run is retained.
+
+These observations support the importance of target, dimension, and capacity together, without establishing a universal winner.
+
+**Takeaway.** **The prediction target is part of the model.** Algebraic equivalence does not imply equal learnability. Evaluate the projected distribution, sample geometry, and full-dimensional error together.
+
+The paper also points toward a broader possibility: directly predicting clean data may enable effective diffusion on native high-dimensional data with fewer dependencies on pretrained tokenizers or auxiliary losses. Our spiral study illustrates the capacity question; it does not establish that broader promise.
+
 ## Explore
 
 Start with the manifold motivation and the relationships between prediction targets. Change the observation dimension, network width, and seed in the generation section. Select **Play generation** to load synchronized trajectories for all three targets, then pause or scrub through the 101 saved times. Compare projected samples with the error outside the data subspace and the results across seeds.
@@ -15,11 +47,7 @@ The browser displays completed experiments. It performs no model inference. Fixe
 
 ## Mathematical background
 
-We use the interpolation
-
-$$z_t=t x+(1-t)\epsilon,\qquad \epsilon\sim\mathcal N(0,I_D),\qquad v=x-\epsilon.$$
-
-Noise is at time 0 and data is at time 1. Each network directly predicts one representation. Its output is converted to a velocity field for training and sampling
+Using the interpolation above, each network's direct output is converted to a velocity field for training and sampling:
 
 $$\hat v_x(z_t,t)=\frac{\hat x(z_t,t)-z_t}{1-t},\qquad
 \hat v_\epsilon(z_t,t)=\frac{z_t-\hat\epsilon(z_t,t)}{t},\qquad
@@ -29,9 +57,9 @@ Every model minimizes the same coordinate-mean velocity loss
 
 $$\mathcal L_v=\mathbb E\left[\frac1D\|\hat v-v\|^2\right].$$
 
-For the direct `x` and `epsilon` outputs this equals target MSE weighted by $(1-t)^{-2}$ and $t^{-2}$ respectively. Equivalent algebraic representations can produce different learned fields with finite network capacity.
+For the direct `x` and `epsilon` outputs this equals target MSE weighted by $(1-t)^{-2}$ and $t^{-2}$ respectively.
 
-The clean spiral has Gaussian thickness and is embedded by a fixed column-orthonormal matrix. Models receive the full D-dimensional noisy state and time. The embedding matrix and intrinsic coordinates are used for construction and evaluation. Two-dimensional projection alone can hide substantial error perpendicular to the signal plane.
+The clean spiral has Gaussian thickness and is embedded by a fixed column-orthonormal matrix. It is not an exact 1D manifold, and the conditional mean of clean data need not lie on the spiral curve. Models receive the full D-dimensional noisy state and time. The embedding matrix and intrinsic coordinates are used for construction and evaluation.
 
 ## Experimental setup
 
@@ -51,15 +79,9 @@ Comparisons within each seed share data/noise/time streams and sampling initial 
 
 Conversions use exact denominators on [.001, .999]. Sampling begins with a Gaussian at .001 as a finite-time approximation and ends at the raw full-D state at .999. Generated states are evaluated before any projection for display. Divergence means full-state norm greater than 100 and is recorded separately from nonfinite values.
 
-## Observations
+The spiral generator, training schedule, seed count, capacity comparison, and numerical protocol are project choices inspired by the paper. Individual seed rankings vary; the three-seed results describe this recipe.
 
-- `v` has the lowest mean projected sliced Wasserstein distance at D = 2, 8, 16. Individual seed rankings vary.
-- At D512, width256, mean perpendicular RMS is 0.02539 for `x` and 17.8135 for `v`. At width1024 these values are 0.02341 and 1.86099. Projected SWD should be read together with full-D errors and sample geometry.
-- All six D512 `epsilon` models have 100% of endpoints above the divergence threshold. Their endpoint coordinates remain finite. Every run, including these failures, is retained.
-
-Three seeds provide observations for this recipe. The spiral generator, training schedule, seed count, capacity comparison, and numerical protocol are project choices. The study is inspired by the paper and does not establish universal target rankings.
-
-See [all-seed results](reports/UNIFORM_SEEDS.md), [per-seed metrics](reports/uniform-seed-results.csv), and [aggregate metrics](reports/uniform-seed-summary.csv).
+For quantitative details, see [all-seed results](reports/UNIFORM_SEEDS.md), [per-seed metrics](reports/uniform-seed-results.csv), and [aggregate metrics](reports/uniform-seed-summary.csv).
 
 ## Run locally
 
