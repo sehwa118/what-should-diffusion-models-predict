@@ -4,6 +4,8 @@ An interactive study of clean-data (`x`), noise (`epsilon`), and velocity (`v`) 
 
 [Open the interactive article](https://sehwa118.github.io/what-should-diffusion-models-predict/)
 
+[Open the github repository](https://github.com/sehwa118/what-should-diffusion-models-predict/)
+
 Sehwa Lim · Department of Electrical and Computer Engineering · Seoul National University  
 Course project for Mathematical Principles of Diffusion Models.
 
